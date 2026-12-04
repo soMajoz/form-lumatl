@@ -1,4 +1,3 @@
-<p align="center"><img src="public/favicon.svg" width="64" alt="form"></p>
 <h1 align="center">form</h1>
 <p align="center">Личное пространство для списков и задач.</p>
 <p align="center">
