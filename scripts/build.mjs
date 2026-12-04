@@ -4,6 +4,9 @@ import { resolve } from 'node:path';
 import { publicDir, distDir, assets } from './paths.mjs';
 
 export async function build() {
+  // Keep the document/storage origin on lumatl.ru; serve public resources from
+  // the working delivery hostname when custom-domain connections stall.
+  const assetOrigin = 'https://form-lumatl.gagarinuletelnalunu123.workers.dev';
   await mkdir(distDir, { recursive: true });
   const unknown = (await readdir(distDir)).filter(name => !assets.includes(name));
   if (unknown.length) throw new Error(`Unexpected dist files: ${unknown.join(', ')}. Inspect them before rebuilding.`);
@@ -16,7 +19,7 @@ export async function build() {
     const file = url.split(/[?#]/)[0].replace(/^\//, '');
     if (!assets.includes(file)) throw new Error(`Unknown app asset: ${url}`);
     const hash = createHash('sha256').update(await readFile(resolve(publicDir, file))).digest('hex').slice(0, 10);
-    output = output.replace(match, `${attribute}="${url.split(/[?#]/)[0]}?v=${hash}"`);
+    output = output.replace(match, `${attribute}="${assetOrigin}/${file}?v=${hash}"`);
   }
   await writeFile(resolve(distDir, 'index.html'), output);
   console.log(`Built ${assets.length} files in dist/`);
