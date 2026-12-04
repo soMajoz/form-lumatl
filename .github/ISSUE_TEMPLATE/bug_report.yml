@@ -1,0 +1,23 @@
+name: Ошибка
+description: Сообщить о проблеме с приложением
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить
+      description: Опишите действия, ожидаемое и фактическое поведение.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Устройство и браузер
+      placeholder: Например, iPhone / Safari / светлая тема
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Скриншоты или видео
